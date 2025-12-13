@@ -1,5 +1,5 @@
 # Analyzing the connection between Recipe Duration and Calorie Count
-By: luca Georgescu
+By: Luca Georgescu
 
 This repository consists of my Final Project for DSC 80 at UCSD
 
