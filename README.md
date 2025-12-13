@@ -13,6 +13,7 @@ So, in order to answer this question, I analyzed two relevant datasets.
 
 The first dataset, *recipes*, has 83782 rows and 12 columns.
 Its columns are the following:
+
 | Column Name | Column Description |
 |------------|-------------------|
 | name | Name of the recipe |
@@ -30,6 +31,7 @@ Its columns are the following:
 
 The second dataset, *interactions*, has 731927 rows and 5 columns.
 Its columns are the following:
+
 | Column Name | Column Description |
 |------------|-------------------|
 | user_id | ID of the user submitting the rating/review |
@@ -63,6 +65,7 @@ In order to conduct my analysis, I combined the two datasets into one clean data
 After performing these data cleaning steps, we are left with a dataset relevant to our analysis. It has 71475 rows and 14 columns.
 
 The first 5 rows of the dataset are:
+
 | name                                 |   minutes |   n_steps |   n_ingredients |   average_rating |   calories |   total_fat |   sugar |   sodium |   protein |   saturated_fat |   carbohydrates |   rounded_average_rating | 60_min_or_less   |
 |:-------------------------------------|----------:|----------:|----------------:|-----------------:|-----------:|------------:|--------:|---------:|----------:|----------------:|----------------:|-------------------------:|:-----------------|
 | 1 brownies in the world    best ever |        40 |        10 |               9 |                4 |      138.4 |          10 |      50 |        3 |         3 |              19 |               6 |                        4 | True             |
@@ -126,8 +129,11 @@ To assess the missingness dependency of *average_rating*, I will investigate if 
 ### n_ingredients
 
 **Null Hypothesis**: The missingness of *average_rating* does not depend on *n_ingredients*
+
 **Alternate Hypothesis**: The missingness of *average_rating* depends on *n_ingredients*
+
 ***Test Statistic***: Absolute difference in mean n_ingredients between recipes with null_average_rating and recipes with non-null average_rating
+
 ***Significance Level***: 0.05
 
 I ran a permutation test which shuffled the *average_rating* column's missingness 1000 times in order to simulate 1000 test statistics.
@@ -146,8 +152,11 @@ The observed statistic of **0.16** leads to a p-value of **0.057**. Since our p-
 ### calories
 
 **Null Hypothesis**: The missingness of *average_rating* does not depend on *calories*
+
 **Alternate Hypothesis**: The missingness of *average_rating* depends on *calories*
+
 **Test Statistic**: Absolute difference in mean calories between recipes with null_average_rating and recipes with non-null average_rating
+
 **Significance Level**: 0.05
 
 Again, I ran a permutation test which shuffled the *average_rating* column's missingness 1000 times in order to simulate 1000 test statistics.
@@ -168,8 +177,11 @@ The observed statistic of **10.53** leads to a p-value of **0.021**. Since our p
 Next, I will perform a permutation test in order to analyze if the distribution of calorie counts of recipes which take less than or equal to 60 minutes is the same as the distributino of calorie counts of recipes which take longer than 60 minutes. This is a continuation of my bivariate analysis using statistical inference.
 
 **Null Hypothesis**: Recipes that take less than or equal to 60 minutes have the same amount of alories as recipes that take longer than 60 minutes.
+
 **Alternate Hypothesis**: Recipes that take less than or equal to 60 minutes have less calories than recipes that take longer than 60 minutes.
+
 **Test Statistic**: Difference in calorie means between recipes that take less than or equal to 60 minutes and recipes that take longer
+
 **Significance Level**: 0.05
 
 I chose to run a permutation test because I have no information on the overall population of recipes. By running a permutation test I can test if the two distributions come from the same population. I proposed that the mean calorie count for shorter recipes is less than the mean calorie count for longer recipes because this is the trend I have seen throughout my bivariate analysis. I also chose the threshold between "long" and "short" recipes has 60 minutes because I already have this data in the *60_min_or_less* column of the cleaned dataset. This test will ultimately provide statistical evidence on whether there is a relationship between cooking time and calorie count.
@@ -256,8 +268,11 @@ For the fairness analysis, I split the recipes into two groups: recipes with low
 I will use RMSE as my evaluation metric to stay consistent with my evaluation metric for scoring my baseline and final models. 
 
 **Null Hypothesis**: The model is fair. The RMSE for low-rated and high-rated recipes is the same.
+
 **Alternate Hypothesis**: The model is not fair. The RMSE for low-rated recipes is different than the RMSE for high-rated recipes.
+
 **Test Statistic**: Absolute difference in RMSE between low and high rated recipes.
+
 **Significance Level**: 0.05
 
 To perform this fairness analysis I will classify each rating in the test dataset as low or high based on the previously stated threshold. Then I will shuffle this classifiation 1000 times to obtain 1000 simulated test statistics.
